@@ -538,18 +538,18 @@ Roda em milissegundos, sem banco e sem Spring.
 
 ## 10. Resumo: onde está cada coisa
 
-| Eu quero... | Onde fica |
-|---|---|
-| Validar que o e-mail tem `@` | `domain/entities/Client` |
-| Dizer "preciso salvar um cliente" | `domain/gateways/ClientRepository` (contrato) |
-| Salvar de verdade no banco | `infrastructure/persistence/ClientRepositoryImpl` |
-| Orquestrar "criar cliente" | `application/usecases/createclient/CreateClientInteractor` |
-| Receber o HTTP e chamar o caso de uso | `webapi/controllers/ClientController` |
-| Transformar erro de domínio em 404 | `webapi/handlers/ApiExceptionHandler` |
-| Ligar o interactor ao repositório | o Spring injeta pelo construtor (`@Service` no interactor, `@Repository` na implementação), como na seção 7 |
-| Converter entity ↔ modelo do banco | `infrastructure/persistence/ClientMapper`, usado só pelo repositório (seção 8) |
-| Converter request/response HTTP | `webapi` (controller ou DTO) |
-| Cache | `infrastructure` (nunca na `application`) |
+| Eu quero...                           | Onde fica                                                                                                   |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Validar que o e-mail tem `@`          | `domain/entities/Client`                                                                                    |
+| Dizer "preciso salvar um cliente"     | `domain/gateways/ClientRepository` (contrato)                                                               |
+| Salvar de verdade no banco            | `infrastructure/persistence/ClientRepositoryImpl`                                                           |
+| Orquestrar "criar cliente"            | `application/usecases/createclient/CreateClientInteractor`                                                  |
+| Receber o HTTP e chamar o caso de uso | `webapi/controllers/ClientController`                                                                       |
+| Transformar erro de domínio em 404    | `webapi/handlers/ApiExceptionHandler`                                                                       |
+| Ligar o interactor ao repositório     | o Spring injeta pelo construtor (`@Service` no interactor, `@Repository` na implementação), como na seção 7 |
+| Converter entity ↔ modelo do banco    | `infrastructure/persistence/ClientMapper`, usado só pelo repositório (seção 8)                              |
+| Converter request/response HTTP       | `webapi` (controller ou DTO)                                                                                |
+| Cache                                 | `infrastructure` (nunca na `application`)                                                                   |
 
 ---
 
